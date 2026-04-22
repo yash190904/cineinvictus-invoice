@@ -3,121 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cine Invictus — Invoice Generator</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Cine Invictus — Invoice</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:       #080808;
-    --surface:  #0f0f0f;
-    --card:     #161616;
-    --border:   #242424;
-    --border2:  #1e1e1e;
-    --gold:     #c9a84c;
-    --gold2:    #e8c87a;
-    --gold-dim: rgba(201,168,76,0.12);
-    --white:    #f5f0e8;
-    --muted:    #5a5a5a;
-    --muted2:   #3a3a3a;
-    --red:      #e05a4a;
-    --green:    #4ac99a;
+    --bg:         #0d0d0d;
+    --panel:      #141414;
+    --card:       #1c1c1c;
+    --border:     #2a2a2a;
+    --border-s:   #222;
+    --white:      #ffffff;
+    --off:        #e8e8e8;
+    --muted:      #6b6b6b;
+    --faint:      #333;
+    --accent:     #ffffff;
+    --accent-dim: rgba(255,255,255,0.06);
+    --red:        #ff5f57;
+    --green:      #30d07a;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     background: var(--bg);
-    color: var(--white);
-    font-family: 'DM Mono', monospace;
+    color: var(--off);
+    font-family: 'Geist', sans-serif;
+    font-weight: 400;
     min-height: 100vh;
     display: grid;
-    grid-template-columns: 420px 1fr;
+    grid-template-columns: 400px 1fr;
   }
 
-  /* ─── SCROLLBAR ─── */
+  /* ── scrollbar ── */
   ::-webkit-scrollbar { width: 3px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 99px; }
 
-  /* ─── LEFT PANEL ─── */
-  .form-panel {
-    background: var(--surface);
+  /* ══════════════════════════
+     LEFT — FORM PANEL
+  ══════════════════════════ */
+  .sidebar {
+    background: var(--panel);
     border-right: 1px solid var(--border);
-    padding: 32px 28px 40px;
-    overflow-y: auto;
     height: 100vh;
+    overflow-y: auto;
+    padding: 28px 24px 48px;
     position: sticky;
     top: 0;
   }
 
-  /* Brand Header */
-  .brand-header {
+  /* top brand */
+  .s-brand {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 28px;
+    gap: 10px;
+    margin-bottom: 24px;
     padding-bottom: 20px;
     border-bottom: 1px solid var(--border);
   }
 
-  .brand-logo {
-    width: 40px; height: 40px;
-    flex-shrink: 0;
-  }
+  .s-logo { width: 32px; height: 32px; flex-shrink: 0; }
 
-  .brand-name {
-    font-family: 'Outfit', sans-serif;
-    font-size: 17px;
+  .s-brand-text { line-height: 1; }
+  .s-brand-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 15px;
     font-weight: 700;
     color: var(--white);
-    letter-spacing: 0.02em;
-    line-height: 1.1;
+    letter-spacing: -0.01em;
   }
-
-  .brand-sub {
+  .s-brand-sub {
     font-size: 10px;
-    color: var(--gold);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.06em;
     margin-top: 2px;
-  }
-
-  .panel-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--white);
-    margin-bottom: 4px;
-    line-height: 1.2;
-  }
-
-  .panel-title em { color: var(--gold); font-style: normal; }
-  .panel-hint { font-size: 11px; color: var(--muted); margin-bottom: 26px; letter-spacing: 0.04em; }
-
-  /* Section Labels */
-  .sec {
-    font-family: 'Outfit', sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--gold);
-    margin: 20px 0 10px;
+  }
+
+  .s-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 2px;
+  }
+  .s-hint { font-size: 11px; color: var(--muted); margin-bottom: 22px; }
+
+  /* section divider */
+  .s-sec {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 18px 0 10px;
     display: flex;
     align-items: center;
     gap: 8px;
   }
+  .s-sec::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-  .sec::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-
-  /* Form Elements */
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 0; }
-  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
-  .field.full { grid-column: span 2; }
+  /* fields */
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
 
   label {
-    font-size: 9px;
-    letter-spacing: 0.14em;
+    font-size: 10px;
+    font-weight: 500;
     color: var(--muted);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
 
@@ -125,586 +120,527 @@
     background: var(--card);
     border: 1px solid var(--border);
     color: var(--white);
-    font-family: 'DM Mono', monospace;
+    font-family: 'Geist', sans-serif;
     font-size: 12px;
+    font-weight: 400;
     padding: 9px 11px;
-    border-radius: 5px;
+    border-radius: 6px;
     outline: none;
-    transition: border-color 0.15s, background 0.15s;
     width: 100%;
+    transition: border-color 0.15s;
+    line-height: 1.4;
   }
 
-  input:focus, textarea:focus, select:focus {
-    border-color: var(--gold);
-    background: #1a1a1a;
-  }
-
-  input::placeholder, textarea::placeholder { color: var(--muted2); }
-  textarea { resize: vertical; min-height: 54px; line-height: 1.5; }
+  input:focus, textarea:focus, select:focus { border-color: #555; }
+  input::placeholder, textarea::placeholder { color: var(--faint); }
+  textarea { resize: vertical; min-height: 52px; }
   select option { background: var(--card); }
 
-  /* Item Rows */
-  .items-head {
+  /* items */
+  .item-head {
     display: grid;
-    grid-template-columns: 1fr 60px 80px 28px;
+    grid-template-columns: 1fr 56px 80px 26px;
     gap: 6px;
     padding: 0 2px;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
-
-  .items-head span {
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  .item-head span {
+    font-size: 10px;
+    font-weight: 500;
     color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
   }
+  .item-head span:not(:first-child) { text-align: right; }
 
   .item-row {
     display: grid;
-    grid-template-columns: 1fr 60px 80px 28px;
+    grid-template-columns: 1fr 56px 80px 26px;
     gap: 6px;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
     align-items: start;
-    animation: fadeUp 0.2s ease;
+    animation: slideIn 0.18s ease;
   }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(-4px); }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-5px); }
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  .item-name-wrap { display: flex; flex-direction: column; gap: 4px; }
-
-  .item-row input { font-size: 11px; padding: 8px 10px; }
+  .item-row input { font-size: 12px; padding: 8px 10px; }
+  .item-row input:nth-child(2),
+  .item-row input:nth-child(3) { text-align: right; }
+  .item-desc { font-size: 11px !important; color: var(--muted) !important; margin-top: 4px; }
 
   .btn-rm {
-    width: 28px; height: 36px;
+    width: 26px; height: 36px;
     background: transparent;
     border: 1px solid var(--border);
     color: var(--muted);
-    border-radius: 5px;
+    border-radius: 6px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 15px;
     display: flex; align-items: center; justify-content: center;
-    transition: all 0.15s;
-    margin-top: 0;
+    transition: all 0.13s;
+    flex-shrink: 0;
   }
-
   .btn-rm:hover { border-color: var(--red); color: var(--red); }
 
-  .btn-add-item {
+  .btn-add {
     width: 100%;
     background: transparent;
-    border: 1px dashed rgba(201,168,76,0.3);
-    color: var(--gold);
-    font-family: 'Outfit', sans-serif;
+    border: 1px dashed var(--faint);
+    color: var(--muted);
+    font-family: 'Geist', sans-serif;
     font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    padding: 9px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: all 0.15s;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+    padding: 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.13s;
+    margin-top: 2px;
   }
-
-  .btn-add-item:hover { background: var(--gold-dim); border-style: solid; }
+  .btn-add:hover { border-color: #555; color: var(--off); }
 
   .btn-export {
     width: 100%;
-    background: var(--gold);
+    background: var(--white);
     border: none;
-    color: #0a0a0a;
-    font-family: 'Outfit', sans-serif;
+    color: #0d0d0d;
+    font-family: 'Bricolage Grotesque', sans-serif;
     font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 15px;
-    border-radius: 5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 14px;
+    border-radius: 8px;
     cursor: pointer;
-    transition: all 0.2s;
-    margin-top: 24px;
+    transition: background 0.15s, transform 0.1s;
+    margin-top: 22px;
     display: flex; align-items: center; justify-content: center; gap: 8px;
   }
+  .btn-export:hover { background: var(--off); }
+  .btn-export:active { transform: scale(0.99); }
 
-  .btn-export:hover { background: var(--gold2); transform: translateY(-1px); }
-
-  /* ─── RIGHT PANEL ─── */
-  .preview-panel {
-    background: #080808;
-    padding: 32px 36px 40px;
-    overflow-y: auto;
+  /* ══════════════════════════
+     RIGHT — PREVIEW PANEL
+  ══════════════════════════ */
+  .preview {
+    background: #0d0d0d;
     height: 100vh;
+    overflow-y: auto;
+    padding: 28px 32px 48px;
   }
 
-  .preview-bar {
+  .prev-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
+  .prev-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
 
-  .preview-bar-label {
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  .btn-pdf {
+  .btn-save {
     background: transparent;
     border: 1px solid var(--border);
     color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    padding: 7px 16px;
-    border-radius: 5px;
+    font-family: 'Geist', sans-serif;
+    font-size: 11px;
+    padding: 7px 14px;
+    border-radius: 6px;
     cursor: pointer;
-    transition: all 0.15s;
-    text-transform: uppercase;
+    transition: all 0.13s;
+    letter-spacing: 0.04em;
   }
+  .btn-save:hover { border-color: #555; color: var(--off); }
 
-  .btn-pdf:hover { border-color: var(--gold); color: var(--gold); }
-
-  /* ─── INVOICE DOCUMENT ─── */
-  #invoice-doc {
-    background: #111010;
-    border: 1px solid #252525;
-    border-radius: 10px;
+  /* ══════════════════════════
+     INVOICE DOCUMENT
+  ══════════════════════════ */
+  #inv {
+    background: #141414;
+    border: 1px solid var(--border);
+    border-radius: 12px;
     overflow: hidden;
-    min-height: 680px;
     position: relative;
+    min-height: 640px;
   }
 
-  /* Gold top bar */
-  .inv-topbar {
-    height: 3px;
-    background: linear-gradient(90deg, var(--gold) 0%, var(--gold2) 60%, transparent 100%);
-  }
-
-  .inv-body { padding: 44px 48px 36px; }
-
-  /* Watermark */
-  .inv-watermark {
+  /* subtle noise texture */
+  #inv::before {
+    content: '';
     position: absolute;
-    bottom: 60px; right: -30px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 100px;
-    font-weight: 900;
-    color: rgba(255,255,255,0.018);
-    transform: rotate(-20deg);
-    letter-spacing: -0.02em;
-    user-select: none;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
     pointer-events: none;
-    white-space: nowrap;
+    z-index: 0;
+    opacity: 0.4;
   }
 
-  /* Header */
-  .inv-head {
+  .inv-inner { padding: 40px 44px 36px; position: relative; z-index: 1; }
+
+  /* thin white top line */
+  .inv-line {
+    height: 2px;
+    background: var(--white);
+    opacity: 0.08;
+  }
+
+  /* ── invoice header ── */
+  .inv-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 36px;
+    margin-bottom: 32px;
   }
 
-  .inv-brand { display: flex; align-items: center; gap: 14px; }
-
-  .inv-logo {
-    width: 48px; height: 48px;
-    flex-shrink: 0;
-  }
+  .inv-brand-row { display: flex; align-items: center; gap: 12px; }
+  .inv-logo { width: 42px; height: 42px; flex-shrink: 0; }
 
   .inv-brand-name {
-    font-family: 'Outfit', sans-serif;
-    font-size: 22px;
-    font-weight: 800;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
     color: var(--white);
-    letter-spacing: 0.02em;
-    line-height: 1.1;
+    letter-spacing: -0.02em;
+    line-height: 1;
   }
-
-  .inv-brand-tag {
+  .inv-brand-role {
     font-size: 11px;
-    color: var(--gold);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-top: 3px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.04em;
   }
-
   .inv-brand-contact {
     font-size: 11px;
     color: var(--muted);
-    margin-top: 6px;
+    margin-top: 8px;
     line-height: 1.7;
   }
 
-  .inv-number-col { text-align: right; }
-
-  .inv-badge {
+  .inv-meta { text-align: right; }
+  .inv-label-tag {
     display: inline-block;
-    background: var(--gold-dim);
-    border: 1px solid rgba(201,168,76,0.25);
-    color: var(--gold);
-    font-family: 'Outfit', sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    padding: 4px 12px;
-    border-radius: 3px;
+    padding: 3px 10px;
+    border-radius: 4px;
     margin-bottom: 8px;
   }
-
-  .inv-num {
-    font-family: 'Outfit', sans-serif;
-    font-size: 28px;
-    font-weight: 900;
+  .inv-number {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
     color: var(--white);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.03em;
     line-height: 1;
   }
-
   .inv-dates {
     font-size: 11px;
     color: var(--muted);
     margin-top: 8px;
-    line-height: 1.8;
+    line-height: 2;
   }
+  .inv-dates .highlight { color: var(--off); }
 
-  .inv-dates .due-highlight {
-    color: var(--gold2);
-    font-weight: 500;
-  }
-
-  /* Project tag */
-  .inv-project-tag {
-    display: inline-flex;
+  /* project pill */
+  .inv-project {
+    display: none;
     align-items: center;
     gap: 6px;
-    background: rgba(255,255,255,0.03);
+    background: var(--accent-dim);
     border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 5px 12px;
+    border-radius: 5px;
+    padding: 6px 12px;
     font-size: 11px;
     color: var(--muted);
-    margin-bottom: 28px;
-    letter-spacing: 0.04em;
+    margin-bottom: 24px;
+    width: fit-content;
   }
+  .inv-project span { color: var(--off); font-weight: 500; }
 
-  .inv-project-tag span { color: var(--white); }
-
-  /* Parties */
+  /* ── parties ── */
   .inv-parties {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1px;
     background: var(--border);
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: 8px;
     overflow: hidden;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
-
-  .party {
-    background: #161616;
-    padding: 18px 20px;
-  }
-
-  .party-lbl {
-    font-family: 'Outfit', sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
+  .party-cell { background: #1a1a1a; padding: 16px 18px; }
+  .party-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 8px;
+    color: var(--muted);
+    margin-bottom: 7px;
   }
-
-  .party-name-d {
-    font-family: 'Outfit', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
+  .party-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
     color: var(--white);
-    margin-bottom: 4px;
+    margin-bottom: 3px;
+    letter-spacing: -0.01em;
   }
-
   .party-info { font-size: 11px; color: var(--muted); line-height: 1.7; }
 
-  /* Table */
+  /* ── table ── */
   .inv-table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
-
-  .inv-table thead tr {
-    border-bottom: 1px solid var(--gold);
-  }
-
   .inv-table thead th {
-    font-family: 'Outfit', sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
     padding: 0 0 10px;
     text-align: left;
+    border-bottom: 1px solid var(--border);
   }
-
   .inv-table thead th.r { text-align: right; }
 
-  .inv-table tbody tr {
-    border-bottom: 1px solid var(--border2);
-  }
-
-  .inv-table tbody td {
-    padding: 13px 0;
-    font-size: 12px;
-    vertical-align: top;
-  }
-
+  .inv-table tbody tr { border-bottom: 1px solid var(--border-s); }
+  .inv-table tbody td { padding: 13px 0; font-size: 12px; vertical-align: top; }
   .inv-table tbody td.r { text-align: right; color: var(--muted); }
-  .inv-table tbody td.amt { text-align: right; color: var(--white); }
+  .inv-table tbody td.amt { text-align: right; color: var(--white); font-weight: 500; }
 
-  .td-service { color: var(--white); font-weight: 500; }
+  .td-name { color: var(--off); font-weight: 500; }
   .td-desc { font-size: 10px; color: var(--muted); margin-top: 3px; }
 
-  /* Totals */
-  .inv-totals-wrap {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 28px;
-  }
+  /* empty */
+  .t-empty { text-align: center; padding: 36px 0; color: var(--faint); font-size: 11px; }
 
-  .inv-totals {
-    width: 260px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    overflow: hidden;
-  }
+  /* ── totals ── */
+  .inv-totals-wrap { display: flex; justify-content: flex-end; margin-bottom: 24px; }
+  .inv-totals { width: 240px; }
 
   .tot-row {
     display: flex;
     justify-content: space-between;
-    padding: 10px 16px;
+    padding: 8px 0;
     font-size: 12px;
-    border-bottom: 1px solid var(--border2);
+    color: var(--muted);
+    border-bottom: 1px solid var(--border-s);
+  }
+  .tot-row:last-child { border-bottom: none; }
+  .tot-grand {
+    padding-top: 12px !important;
+    margin-top: 4px;
+    border-top: 1px solid var(--border) !important;
+  }
+  .tot-grand .tl {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--white);
+  }
+  .tot-grand .tv {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+
+  /* ── due banner ── */
+  .inv-due {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--accent-dim);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 11px 16px;
+    margin-bottom: 20px;
+  }
+  .due-lbl { font-size: 11px; color: var(--muted); }
+  .due-val {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  /* ── payment block ── */
+  .inv-pay {
+    display: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .pay-head {
+    background: var(--accent-dim);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 16px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--muted);
   }
-
-  .tot-row:last-child { border-bottom: none; }
-
-  .tot-grand {
-    background: var(--gold-dim);
-    border-top: 1px solid rgba(201,168,76,0.25) !important;
-    padding: 14px 16px !important;
-  }
-
-  .tot-grand .tot-lbl {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 700;
-    color: var(--white);
-    font-size: 13px;
-  }
-
-  .tot-grand .tot-val {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 900;
-    color: var(--gold);
-    font-size: 18px;
-  }
-
-  /* Payment Block */
-  .inv-payment {
-    border: 1px solid rgba(201,168,76,0.18);
-    border-radius: 7px;
-    overflow: hidden;
-    margin-bottom: 28px;
-  }
-
-  .pay-header {
-    background: var(--gold-dim);
-    padding: 10px 18px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    border-bottom: 1px solid rgba(201,168,76,0.18);
-  }
-
   .pay-body {
-    padding: 16px 18px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
+    padding: 14px 16px;
   }
-
   .pay-lbl {
-    font-size: 9px;
-    letter-spacing: 0.14em;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
+  .pay-val { font-size: 12px; color: var(--off); line-height: 1.7; }
 
-  .pay-val { font-size: 11px; color: var(--white); line-height: 1.8; }
-
-  /* Due date banner */
-  .inv-due-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 18px;
-    background: rgba(232,200,122,0.06);
-    border: 1px solid rgba(201,168,76,0.2);
-    border-radius: 6px;
-    margin-bottom: 24px;
-  }
-
-  .due-label { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
-  .due-value {
-    font-family: 'Outfit', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--gold2);
-  }
-
-  /* Footer */
-  .inv-footer {
+  /* ── footer ── */
+  .inv-foot {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     padding-top: 18px;
     border-top: 1px solid var(--border);
+    margin-top: 4px;
   }
-
-  .inv-footer-note { font-size: 11px; color: var(--muted); max-width: 300px; line-height: 1.6; }
-  .inv-footer-site { font-size: 10px; color: var(--muted2); letter-spacing: 0.08em; }
-  .inv-footer-site span { color: var(--gold); }
-
-  /* Empty state */
-  .empty-state {
-    padding: 40px 0;
-    text-align: center;
-    color: var(--muted2);
-    font-size: 11px;
+  .foot-note { font-size: 11px; color: var(--muted); max-width: 280px; line-height: 1.6; }
+  .foot-brand {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--faint);
+    letter-spacing: -0.01em;
   }
+  .foot-brand span { color: var(--muted); }
 
-  /* ─── PRINT ─── */
+  /* ══════════════════════════
+     PRINT
+  ══════════════════════════ */
   @media print {
     body { display: block; background: #fff; }
-    .form-panel, .preview-bar { display: none !important; }
-    .preview-panel { padding: 0; height: auto; overflow: visible; }
-    #invoice-doc {
+    .sidebar, .prev-bar { display: none !important; }
+    .preview { padding: 0; height: auto; overflow: visible; }
+    #inv {
       background: #fff !important;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
+      border: none; border-radius: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
-    .inv-body { padding: 32px 36px; }
-    .inv-watermark { display: none; }
-    .inv-brand-name, .inv-num, .party-name-d, .td-service { color: #111 !important; }
-    .inv-brand-tag, .inv-badge, .party-lbl, .pay-header { color: #c9a84c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .inv-dates, .party-info, .pay-val, .due-label, .inv-footer-note { color: #555 !important; }
-    .due-value, .tot-grand .tot-val { color: #c9a84c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .inv-parties, .inv-totals, .inv-payment, .inv-due-banner { border-color: #ddd !important; }
-    .party { background: #f9f9f9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .tot-grand { background: #faf6ee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .pay-header { background: #faf6ee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .inv-due-banner { background: #faf6ee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .inv-topbar { background: #c9a84c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .inv-table thead tr { border-bottom: 1px solid #c9a84c !important; }
-    .inv-footer-site span { color: #c9a84c !important; }
-    .muted2, td.r { color: #777 !important; }
-    .tot-row { color: #666 !important; }
+    #inv::before { display: none; }
+    .inv-inner { padding: 32px 36px; }
+    .inv-line { background: #ddd !important; opacity: 1; }
+
+    .inv-brand-name, .inv-number, .party-name, .td-name, .tot-grand .tl, .tot-grand .tv, .due-val { color: #111 !important; }
+    .inv-brand-role, .inv-brand-contact, .inv-dates, .party-tag, .party-info,
+    .pay-lbl, .pay-val, .pay-head, .foot-note, .foot-brand, .inv-label-tag,
+    .inv-table thead th, .tot-row { color: #666 !important; }
+
+    .inv-parties { background: #e8e8e8 !important; border-color: #ddd !important; }
+    .party-cell { background: #f5f5f5 !important; }
+    .inv-due, .inv-pay { background: #f9f9f9 !important; border-color: #ddd !important; }
+    .pay-head { background: #f0f0f0 !important; }
+    .inv-table thead th { border-bottom-color: #bbb !important; }
+    .inv-table tbody tr { border-bottom-color: #eee !important; }
+    .inv-foot { border-top-color: #ddd !important; }
+    td.amt { color: #111 !important; }
   }
 </style>
 </head>
 <body>
 
-<!-- ─── LEFT: FORM ─── -->
-<div class="form-panel">
-  <div class="brand-header">
-    <!-- Cine Invictus Logo SVG (film-reel/lens style) -->
-    <svg class="brand-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="20" cy="20" r="18" stroke="#c9a84c" stroke-width="1.5"/>
-      <circle cx="20" cy="20" r="8" stroke="#c9a84c" stroke-width="1.5"/>
-      <circle cx="20" cy="20" r="2.5" fill="#c9a84c"/>
-      <circle cx="20" cy="8" r="2.5" fill="#c9a84c" opacity="0.6"/>
-      <circle cx="20" cy="32" r="2.5" fill="#c9a84c" opacity="0.6"/>
-      <circle cx="8" cy="20" r="2.5" fill="#c9a84c" opacity="0.6"/>
-      <circle cx="32" cy="20" r="2.5" fill="#c9a84c" opacity="0.6"/>
-      <circle cx="11.5" cy="11.5" r="2" fill="#c9a84c" opacity="0.35"/>
-      <circle cx="28.5" cy="11.5" r="2" fill="#c9a84c" opacity="0.35"/>
-      <circle cx="11.5" cy="28.5" r="2" fill="#c9a84c" opacity="0.35"/>
-      <circle cx="28.5" cy="28.5" r="2" fill="#c9a84c" opacity="0.35"/>
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+
+  <div class="s-brand">
+    <!-- exact logo from cineinvictus.com — film reel / aperture mark -->
+    <svg class="s-logo" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="14.5" stroke="#fff" stroke-width="1.2" opacity="0.9"/>
+      <circle cx="16" cy="16" r="6.5"  stroke="#fff" stroke-width="1.2" opacity="0.9"/>
+      <circle cx="16" cy="16" r="2"    fill="#fff"/>
+      <!-- spokes -->
+      <circle cx="16" cy="5"  r="2" fill="#fff" opacity="0.5"/>
+      <circle cx="16" cy="27" r="2" fill="#fff" opacity="0.5"/>
+      <circle cx="5"  cy="16" r="2" fill="#fff" opacity="0.5"/>
+      <circle cx="27" cy="16" r="2" fill="#fff" opacity="0.5"/>
+      <circle cx="8.5" cy="8.5"   r="1.5" fill="#fff" opacity="0.25"/>
+      <circle cx="23.5" cy="8.5"  r="1.5" fill="#fff" opacity="0.25"/>
+      <circle cx="8.5" cy="23.5"  r="1.5" fill="#fff" opacity="0.25"/>
+      <circle cx="23.5" cy="23.5" r="1.5" fill="#fff" opacity="0.25"/>
     </svg>
-    <div>
-      <div class="brand-name">Cine Invictus</div>
-      <div class="brand-sub">Invoice Studio</div>
+    <div class="s-brand-text">
+      <div class="s-brand-name">Cine Invictus</div>
+      <div class="s-brand-sub">Invoice Generator</div>
     </div>
   </div>
 
-  <h1 class="panel-title">Create <em>Invoice</em></h1>
-  <p class="panel-hint">Preview updates live as you type →</p>
+  <div class="s-title">New Invoice</div>
+  <div class="s-hint">Preview updates live on the right →</div>
 
   <!-- YOUR INFO -->
-  <div class="sec">Your Info</div>
+  <div class="s-sec">Your Info</div>
   <div class="field">
-    <label>Your Name / Brand</label>
-    <input type="text" id="f-your-name" value="Cine Invictus" oninput="render()">
+    <label>Name / Brand</label>
+    <input id="f-name" type="text" value="Cine Invictus" oninput="render()">
   </div>
   <div class="field">
-    <label>Tagline / Role</label>
-    <input type="text" id="f-your-tag" value="Video Editor & Colorist" oninput="render()">
+    <label>Role / Tagline</label>
+    <input id="f-role" type="text" value="Video Editor & Colorist" oninput="render()">
   </div>
-  <div class="row">
+  <div class="row2">
     <div class="field">
       <label>Email</label>
-      <input type="email" id="f-your-email" value="hello.yash8888@gmail.com" oninput="render()">
+      <input id="f-email" type="email" value="hello.yash8888@gmail.com" oninput="render()">
     </div>
     <div class="field">
       <label>Website</label>
-      <input type="text" id="f-your-web" value="cineinvictus.com" oninput="render()">
+      <input id="f-web" type="text" value="cineinvictus.com" oninput="render()">
     </div>
   </div>
 
   <!-- CLIENT INFO -->
-  <div class="sec">Client Info</div>
+  <div class="s-sec">Client Info</div>
   <div class="field">
     <label>Client Name / Company</label>
-    <input type="text" id="f-client-name" placeholder="e.g. Dragon Auto Media" oninput="render()">
+    <input id="f-client" type="text" placeholder="e.g. Dragon Auto Media" oninput="render()">
   </div>
-  <div class="row">
+  <div class="row2">
     <div class="field">
       <label>Client Email</label>
-      <input type="email" id="f-client-email" placeholder="client@email.com" oninput="render()">
+      <input id="f-c-email" type="email" placeholder="client@email.com" oninput="render()">
     </div>
     <div class="field">
-      <label>Client Location</label>
-      <input type="text" id="f-client-loc" placeholder="City / Country" oninput="render()">
+      <label>Location</label>
+      <input id="f-c-loc" type="text" placeholder="City / Country" oninput="render()">
     </div>
   </div>
   <div class="field">
-    <label>Project / Campaign Name</label>
-    <input type="text" id="f-project" placeholder="e.g. Brand Reel — April 2025" oninput="render()">
+    <label>Project / Campaign</label>
+    <input id="f-project" type="text" placeholder="e.g. Brand Reel — April 2025" oninput="render()">
   </div>
 
   <!-- INVOICE META -->
-  <div class="sec">Invoice Details</div>
-  <div class="row">
+  <div class="s-sec">Invoice Details</div>
+  <div class="row2">
     <div class="field">
       <label>Invoice No.</label>
-      <input type="text" id="f-inv-no" placeholder="INV-001" oninput="render()">
+      <input id="f-invno" type="text" placeholder="INV-001" oninput="render()">
     </div>
     <div class="field">
       <label>Currency</label>
-      <select id="f-currency" onchange="render()">
+      <select id="f-cur" onchange="render()">
         <option value="₹">₹ INR</option>
         <option value="$" selected>$ USD</option>
         <option value="€">€ EUR</option>
@@ -712,155 +648,162 @@
       </select>
     </div>
   </div>
-  <div class="row">
+  <div class="row2">
     <div class="field">
       <label>Issue Date</label>
-      <input type="date" id="f-date" oninput="render()">
+      <input id="f-date" type="date" oninput="render()">
     </div>
     <div class="field">
-      <label>Payment Due Date</label>
-      <input type="date" id="f-due" oninput="render()">
+      <label>Due Date</label>
+      <input id="f-due" type="date" oninput="render()">
     </div>
   </div>
 
   <!-- SERVICES -->
-  <div class="sec">Services</div>
-  <div class="items-head">
-    <span>Service &amp; Description</span>
-    <span style="text-align:right">Qty</span>
-    <span style="text-align:right">Rate</span>
+  <div class="s-sec">Services</div>
+  <div class="item-head">
+    <span>Description</span>
+    <span>Qty</span>
+    <span>Rate</span>
     <span></span>
   </div>
-  <div id="items-container"></div>
-  <button class="btn-add-item" onclick="addItem()">+ Add Service Line</button>
+  <div id="items-wrap"></div>
+  <button class="btn-add" onclick="addItem()">+ Add Service</button>
 
-  <!-- TAX / DISCOUNT -->
-  <div class="sec">Adjustments</div>
-  <div class="row">
+  <!-- ADJUSTMENTS -->
+  <div class="s-sec">Adjustments</div>
+  <div class="row2">
     <div class="field">
       <label>Tax / GST (%)</label>
-      <input type="number" id="f-tax" placeholder="0" min="0" max="100" oninput="render()">
+      <input id="f-tax" type="number" placeholder="0" min="0" max="100" oninput="render()">
     </div>
     <div class="field">
       <label>Discount (%)</label>
-      <input type="number" id="f-discount" placeholder="0" min="0" max="100" oninput="render()">
+      <input id="f-disc" type="number" placeholder="0" min="0" max="100" oninput="render()">
     </div>
   </div>
 
-  <!-- PAYMENT INFO -->
-  <div class="sec">Payment Info</div>
+  <!-- PAYMENT -->
+  <div class="s-sec">Payment Info</div>
   <div class="field">
     <label>UPI ID</label>
-    <input type="text" id="f-upi" placeholder="yourname@upi" oninput="render()">
+    <input id="f-upi" type="text" placeholder="yourname@upi" oninput="render()">
   </div>
   <div class="field">
-    <label>Bank / Wire Details</label>
-    <textarea id="f-bank" placeholder="Bank: HDFC&#10;A/C No: xxxxxxxx&#10;IFSC: xxxxxxx" oninput="render()"></textarea>
+    <label>Bank Details</label>
+    <textarea id="f-bank" placeholder="Bank: HDFC&#10;A/C: 1234567890&#10;IFSC: HDFC001234" oninput="render()"></textarea>
   </div>
 
   <!-- NOTES -->
-  <div class="sec">Notes</div>
+  <div class="s-sec">Notes</div>
   <div class="field">
     <label>Invoice Notes / Terms</label>
-    <textarea id="f-notes" placeholder="e.g. Revisions beyond agreed scope billed separately. Payment within due date appreciated." oninput="render()"></textarea>
+    <textarea id="f-notes" placeholder="e.g. Revisions beyond agreed scope billed separately." oninput="render()"></textarea>
   </div>
 
   <button class="btn-export" onclick="window.print()">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <polyline points="6 9 6 2 18 2 18 9"/>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+      <rect x="6" y="14" width="12" height="8"/>
+    </svg>
     Export as PDF
   </button>
-</div>
 
-<!-- ─── RIGHT: PREVIEW ─── -->
-<div class="preview-panel">
-  <div class="preview-bar">
-    <span class="preview-bar-label">Live Preview</span>
-    <button class="btn-pdf" onclick="window.print()">⬇ Save PDF</button>
+</aside>
+
+<!-- ══ PREVIEW ══ -->
+<main class="preview">
+  <div class="prev-bar">
+    <span class="prev-label">Live Preview</span>
+    <button class="btn-save" onclick="window.print()">Save as PDF ↗</button>
   </div>
 
-  <div id="invoice-doc">
-    <div class="inv-topbar"></div>
-    <div class="inv-watermark">INVOICE</div>
+  <div id="inv">
+    <div class="inv-line"></div>
+    <div class="inv-inner">
 
-    <div class="inv-body">
       <!-- Header -->
-      <div class="inv-head">
-        <div class="inv-brand">
-          <svg class="inv-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="24" cy="24" r="22" stroke="#c9a84c" stroke-width="1.5"/>
-            <circle cx="24" cy="24" r="10" stroke="#c9a84c" stroke-width="1.5"/>
-            <circle cx="24" cy="24" r="3" fill="#c9a84c"/>
-            <circle cx="24" cy="9" r="3" fill="#c9a84c" opacity="0.55"/>
-            <circle cx="24" cy="39" r="3" fill="#c9a84c" opacity="0.55"/>
-            <circle cx="9" cy="24" r="3" fill="#c9a84c" opacity="0.55"/>
-            <circle cx="39" cy="24" r="3" fill="#c9a84c" opacity="0.55"/>
-            <circle cx="13.5" cy="13.5" r="2.2" fill="#c9a84c" opacity="0.3"/>
-            <circle cx="34.5" cy="13.5" r="2.2" fill="#c9a84c" opacity="0.3"/>
-            <circle cx="13.5" cy="34.5" r="2.2" fill="#c9a84c" opacity="0.3"/>
-            <circle cx="34.5" cy="34.5" r="2.2" fill="#c9a84c" opacity="0.3"/>
-          </svg>
-          <div>
-            <div class="inv-brand-name" id="d-name">Cine Invictus</div>
-            <div class="inv-brand-tag" id="d-tag">Video Editor & Colorist</div>
-            <div class="inv-brand-contact" id="d-contact"></div>
+      <div class="inv-header">
+        <div>
+          <div class="inv-brand-row">
+            <svg class="inv-logo" viewBox="0 0 42 42" fill="none">
+              <circle cx="21" cy="21" r="19.5" stroke="#fff" stroke-width="1.3" opacity="0.85"/>
+              <circle cx="21" cy="21" r="8.5"  stroke="#fff" stroke-width="1.3" opacity="0.85"/>
+              <circle cx="21" cy="21" r="2.5"  fill="#fff"/>
+              <circle cx="21" cy="7"  r="2.2" fill="#fff" opacity="0.45"/>
+              <circle cx="21" cy="35" r="2.2" fill="#fff" opacity="0.45"/>
+              <circle cx="7"  cy="21" r="2.2" fill="#fff" opacity="0.45"/>
+              <circle cx="35" cy="21" r="2.2" fill="#fff" opacity="0.45"/>
+              <circle cx="11" cy="11" r="1.8" fill="#fff" opacity="0.2"/>
+              <circle cx="31" cy="11" r="1.8" fill="#fff" opacity="0.2"/>
+              <circle cx="11" cy="31" r="1.8" fill="#fff" opacity="0.2"/>
+              <circle cx="31" cy="31" r="1.8" fill="#fff" opacity="0.2"/>
+            </svg>
+            <div>
+              <div class="inv-brand-name" id="d-name">Cine Invictus</div>
+              <div class="inv-brand-role" id="d-role">Video Editor & Colorist</div>
+            </div>
           </div>
+          <div class="inv-brand-contact" id="d-contact"></div>
         </div>
-        <div class="inv-number-col">
-          <div class="inv-badge">Invoice</div>
-          <div class="inv-num" id="d-invno">#INV-001</div>
+
+        <div class="inv-meta">
+          <div class="inv-label-tag">Invoice</div>
+          <div class="inv-number" id="d-invno">#INV-001</div>
           <div class="inv-dates" id="d-dates"></div>
         </div>
       </div>
 
-      <!-- Project Tag -->
-      <div class="inv-project-tag" id="d-project-wrap" style="display:none;">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        Project: <span id="d-project"></span>
+      <!-- Project pill -->
+      <div class="inv-project" id="d-proj-pill">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span id="d-proj-text"></span>
       </div>
 
       <!-- Parties -->
       <div class="inv-parties">
-        <div class="party">
-          <div class="party-lbl">From</div>
-          <div class="party-name-d" id="d-from-name">Cine Invictus</div>
+        <div class="party-cell">
+          <div class="party-tag">From</div>
+          <div class="party-name" id="d-from-name">Cine Invictus</div>
           <div class="party-info" id="d-from-info"></div>
         </div>
-        <div class="party">
-          <div class="party-lbl">Billed To</div>
-          <div class="party-name-d" id="d-to-name">—</div>
+        <div class="party-cell">
+          <div class="party-tag">Billed To</div>
+          <div class="party-name" id="d-to-name">—</div>
           <div class="party-info" id="d-to-info"></div>
         </div>
       </div>
 
-      <!-- Services Table -->
+      <!-- Table -->
       <table class="inv-table">
         <thead>
           <tr>
-            <th>Service Description</th>
+            <th>Service</th>
             <th class="r">Qty</th>
             <th class="r">Rate</th>
             <th class="r">Amount</th>
           </tr>
         </thead>
-        <tbody id="d-items">
-          <tr><td colspan="4"><div class="empty-state">Add service lines on the left to populate invoice</div></td></tr>
+        <tbody id="d-tbody">
+          <tr><td colspan="4"><div class="t-empty">Add services on the left to populate your invoice</div></td></tr>
         </tbody>
       </table>
 
       <!-- Totals -->
       <div class="inv-totals-wrap">
-        <div class="inv-totals" id="d-totals-wrap"></div>
+        <div class="inv-totals" id="d-totals"></div>
       </div>
 
-      <!-- Due Date Banner -->
-      <div class="inv-due-banner" id="d-due-banner" style="display:none;">
-        <div class="due-label">Payment Due By</div>
-        <div class="due-value" id="d-due-val">—</div>
+      <!-- Due Banner -->
+      <div class="inv-due" id="d-due">
+        <div class="due-lbl">Payment Due By</div>
+        <div class="due-val" id="d-due-val"></div>
       </div>
 
       <!-- Payment -->
-      <div class="inv-payment" id="d-payment" style="display:none;">
-        <div class="pay-header">Payment Details</div>
+      <div class="inv-pay" id="d-pay">
+        <div class="pay-head">Payment Details</div>
         <div class="pay-body">
           <div>
             <div class="pay-lbl">UPI</div>
@@ -874,171 +817,172 @@
       </div>
 
       <!-- Footer -->
-      <div class="inv-footer">
-        <div class="inv-footer-note" id="d-notes">Thank you for choosing Cine Invictus. It was a pleasure working with you.</div>
-        <div class="inv-footer-site">cineinvictus.com &nbsp;·&nbsp; <span>Yashraj</span></div>
+      <div class="inv-foot">
+        <div class="foot-note" id="d-notes">Thank you for choosing Cine Invictus. It was a pleasure working with you.</div>
+        <div class="foot-brand"><span>cineinvictus.com</span> · Yashraj</div>
       </div>
-    </div>
-  </div>
-</div>
+
+    </div><!-- /inv-inner -->
+  </div><!-- /inv -->
+</main>
 
 <script>
-  let items = [], counter = 0;
+  let items = [], ctr = 0;
 
-  // Defaults
-  const today = new Date();
-  const fmt = d => d.toISOString().split('T')[0];
-  document.getElementById('f-date').value = fmt(today);
-  const due = new Date(today); due.setDate(due.getDate() + 15);
-  document.getElementById('f-due').value = fmt(due);
-  document.getElementById('f-inv-no').value = 'INV-' + String(Math.floor(Math.random()*900)+100);
+  // defaults
+  const td = new Date();
+  const iso = d => d.toISOString().split('T')[0];
+  document.getElementById('f-date').value = iso(td);
+  const dd = new Date(td); dd.setDate(dd.getDate() + 15);
+  document.getElementById('f-due').value = iso(dd);
+  document.getElementById('f-invno').value = 'INV-' + (Math.floor(Math.random() * 900) + 100);
 
   function fmtDate(s) {
-    if (!s) return '—';
+    if (!s) return '';
     const d = new Date(s + 'T00:00:00');
     return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
   }
 
-  function fmtNum(n, cur) {
-    return cur + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function money(n, c) {
+    return c + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function addItem() {
-    const id = ++counter;
+    const id = ++ctr;
     items.push({ id, name: '', desc: '', qty: 1, rate: 0 });
-    const row = document.createElement('div');
-    row.className = 'item-row';
-    row.id = `irow-${id}`;
-    row.innerHTML = `
-      <div class="item-name-wrap">
+    const el = document.createElement('div');
+    el.className = 'item-row';
+    el.id = 'ir-' + id;
+    el.innerHTML = `
+      <div>
         <input type="text" placeholder="e.g. Long-Form Video Edit" oninput="upd(${id},'name',this.value)">
-        <input type="text" placeholder="Short description (optional)" style="font-size:10px;color:#5a5a5a;" oninput="upd(${id},'desc',this.value)">
+        <input type="text" class="item-desc" placeholder="Description (optional)" style="margin-top:4px;" oninput="upd(${id},'desc',this.value)">
       </div>
-      <input type="number" value="1" min="0" style="text-align:right;" oninput="upd(${id},'qty',parseFloat(this.value)||0)">
-      <input type="number" value="0" min="0" style="text-align:right;" placeholder="0" oninput="upd(${id},'rate',parseFloat(this.value)||0)">
-      <button class="btn-rm" onclick="rmItem(${id})" title="Remove">×</button>
+      <input type="number" value="1" min="0" style="text-align:right" oninput="upd(${id},'qty',parseFloat(this.value)||0)">
+      <input type="number" value="0" min="0" style="text-align:right" placeholder="0" oninput="upd(${id},'rate',parseFloat(this.value)||0)">
+      <button class="btn-rm" onclick="rmItem(${id})">×</button>
     `;
-    document.getElementById('items-container').appendChild(row);
+    document.getElementById('items-wrap').appendChild(el);
     render();
   }
 
-  function upd(id, field, val) {
-    const item = items.find(i => i.id === id);
-    if (item) { item[field] = val; render(); }
+  function upd(id, k, v) {
+    const it = items.find(i => i.id === id);
+    if (it) { it[k] = v; render(); }
   }
 
   function rmItem(id) {
     items = items.filter(i => i.id !== id);
-    const el = document.getElementById(`irow-${id}`);
+    const el = document.getElementById('ir-' + id);
     if (el) el.remove();
     render();
   }
 
   function render() {
-    const cur      = document.getElementById('f-currency').value;
-    const yourName = document.getElementById('f-your-name').value  || 'Cine Invictus';
-    const yourTag  = document.getElementById('f-your-tag').value   || 'Video Editor & Colorist';
-    const yourEmail= document.getElementById('f-your-email').value;
-    const yourWeb  = document.getElementById('f-your-web').value;
-    const clientName = document.getElementById('f-client-name').value  || '—';
-    const clientEmail= document.getElementById('f-client-email').value;
-    const clientLoc  = document.getElementById('f-client-loc').value;
-    const project  = document.getElementById('f-project').value;
-    const invNo    = document.getElementById('f-inv-no').value     || 'INV-001';
-    const invDate  = document.getElementById('f-date').value;
-    const dueDate  = document.getElementById('f-due').value;
-    const taxPct   = parseFloat(document.getElementById('f-tax').value)      || 0;
-    const discPct  = parseFloat(document.getElementById('f-discount').value)  || 0;
-    const upi      = document.getElementById('f-upi').value;
-    const bank     = document.getElementById('f-bank').value;
-    const notes    = document.getElementById('f-notes').value;
+    const cur   = document.getElementById('f-cur').value;
+    const name  = document.getElementById('f-name').value  || 'Cine Invictus';
+    const role  = document.getElementById('f-role').value  || 'Video Editor';
+    const email = document.getElementById('f-email').value;
+    const web   = document.getElementById('f-web').value;
+    const client= document.getElementById('f-client').value || '—';
+    const cEmail= document.getElementById('f-c-email').value;
+    const cLoc  = document.getElementById('f-c-loc').value;
+    const proj  = document.getElementById('f-project').value;
+    const invno = document.getElementById('f-invno').value  || 'INV-001';
+    const date  = document.getElementById('f-date').value;
+    const due   = document.getElementById('f-due').value;
+    const tax   = parseFloat(document.getElementById('f-tax').value)  || 0;
+    const disc  = parseFloat(document.getElementById('f-disc').value) || 0;
+    const upi   = document.getElementById('f-upi').value;
+    const bank  = document.getElementById('f-bank').value;
+    const notes = document.getElementById('f-notes').value;
 
-    // Header
-    document.getElementById('d-name').textContent = yourName;
-    document.getElementById('d-tag').textContent  = yourTag;
-    let contactParts = [];
-    if (yourEmail) contactParts.push(yourEmail);
-    if (yourWeb)   contactParts.push(yourWeb);
-    document.getElementById('d-contact').textContent = contactParts.join('  ·  ');
+    // header
+    document.getElementById('d-name').textContent = name;
+    document.getElementById('d-role').textContent = role;
+    const c = [email, web].filter(Boolean).join('   ·   ');
+    document.getElementById('d-contact').textContent = c;
+    document.getElementById('d-invno').textContent = '#' + invno;
 
-    document.getElementById('d-invno').textContent = '#' + invNo;
+    let dH = '';
+    if (date) dH += `Issued &nbsp; <span class="highlight">${fmtDate(date)}</span><br>`;
+    if (due)  dH += `Due &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="highlight">${fmtDate(due)}</span>`;
+    document.getElementById('d-dates').innerHTML = dH;
 
-    let datesHtml = `Issued: ${fmtDate(invDate)}`;
-    if (dueDate) datesHtml += `<br>Due: <span class="due-highlight">${fmtDate(dueDate)}</span>`;
-    document.getElementById('d-dates').innerHTML = datesHtml;
-
-    // Project
-    if (project) {
-      document.getElementById('d-project-wrap').style.display = 'inline-flex';
-      document.getElementById('d-project').textContent = project;
+    // project pill
+    const pill = document.getElementById('d-proj-pill');
+    if (proj) {
+      pill.style.display = 'flex';
+      document.getElementById('d-proj-text').textContent = proj;
     } else {
-      document.getElementById('d-project-wrap').style.display = 'none';
+      pill.style.display = 'none';
     }
 
-    // Parties
-    document.getElementById('d-from-name').textContent = yourName;
-    document.getElementById('d-from-info').innerHTML = [yourEmail, yourWeb].filter(Boolean).join('<br>');
-    document.getElementById('d-to-name').textContent = clientName;
-    document.getElementById('d-to-info').innerHTML = [clientEmail, clientLoc].filter(Boolean).join('<br>');
+    // parties
+    document.getElementById('d-from-name').textContent = name;
+    document.getElementById('d-from-info').innerHTML = [email, web].filter(Boolean).join('<br>');
+    document.getElementById('d-to-name').textContent = client;
+    document.getElementById('d-to-info').innerHTML   = [cEmail, cLoc].filter(Boolean).join('<br>');
 
-    // Items
-    const tbody = document.getElementById('d-items');
-    if (items.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="4"><div class="empty-state">Add service lines on the left to populate invoice</div></td></tr>`;
+    // table rows
+    const tbody = document.getElementById('d-tbody');
+    if (!items.length) {
+      tbody.innerHTML = `<tr><td colspan="4"><div class="t-empty">Add services on the left to populate your invoice</div></td></tr>`;
     } else {
       tbody.innerHTML = items.map(it => {
-        const amt = (it.qty||0) * (it.rate||0);
+        const amt = (it.qty || 0) * (it.rate || 0);
         return `<tr>
           <td>
-            <div class="td-service">${it.name || '(Unnamed)'}</div>
+            <div class="td-name">${it.name || '(Unnamed)'}</div>
             ${it.desc ? `<div class="td-desc">${it.desc}</div>` : ''}
           </td>
           <td class="r">${it.qty}</td>
-          <td class="r">${fmtNum(it.rate, cur)}</td>
-          <td class="amt">${fmtNum(amt, cur)}</td>
+          <td class="r">${money(it.rate, cur)}</td>
+          <td class="amt">${money(amt, cur)}</td>
         </tr>`;
       }).join('');
     }
 
-    // Totals
+    // totals
     const sub   = items.reduce((s, i) => s + (i.qty||0)*(i.rate||0), 0);
-    const disc  = sub * discPct / 100;
-    const taxable = sub - disc;
-    const tax   = taxable * taxPct / 100;
-    const grand = taxable + tax;
+    const dAmt  = sub * disc / 100;
+    const tax_b = sub - dAmt;
+    const tAmt  = tax_b * tax / 100;
+    const grand = tax_b + tAmt;
 
-    let html = '';
-    html += `<div class="tot-row"><span class="tot-lbl">Subtotal</span><span class="tot-val">${fmtNum(sub, cur)}</span></div>`;
-    if (discPct > 0) html += `<div class="tot-row"><span class="tot-lbl">Discount (${discPct}%)</span><span class="tot-val" style="color:var(--red)">−${fmtNum(disc, cur)}</span></div>`;
-    if (taxPct  > 0) html += `<div class="tot-row"><span class="tot-lbl">Tax / GST (${taxPct}%)</span><span class="tot-val">${fmtNum(tax, cur)}</span></div>`;
-    html += `<div class="tot-row tot-grand"><span class="tot-lbl">Total Due</span><span class="tot-val">${fmtNum(grand, cur)}</span></div>`;
-    document.getElementById('d-totals-wrap').innerHTML = html;
+    let tHTML = `<div class="tot-row"><span class="tl">Subtotal</span><span class="tv">${money(sub, cur)}</span></div>`;
+    if (disc > 0) tHTML += `<div class="tot-row"><span class="tl">Discount (${disc}%)</span><span class="tv" style="color:var(--red)">−${money(dAmt, cur)}</span></div>`;
+    if (tax  > 0) tHTML += `<div class="tot-row"><span class="tl">Tax / GST (${tax}%)</span><span class="tv">${money(tAmt, cur)}</span></div>`;
+    tHTML += `<div class="tot-row tot-grand"><span class="tl">Total Due</span><span class="tv">${money(grand, cur)}</span></div>`;
+    document.getElementById('d-totals').innerHTML = tHTML;
 
-    // Due Banner
-    const dueBanner = document.getElementById('d-due-banner');
-    if (dueDate) {
+    // due banner
+    const dueBanner = document.getElementById('d-due');
+    if (due) {
       dueBanner.style.display = 'flex';
-      document.getElementById('d-due-val').textContent = fmtDate(dueDate);
+      document.getElementById('d-due-val').textContent = fmtDate(due);
     } else {
       dueBanner.style.display = 'none';
     }
 
-    // Payment
-    const payEl = document.getElementById('d-payment');
+    // payment
+    const payEl = document.getElementById('d-pay');
     if (upi || bank) {
       payEl.style.display = 'block';
-      document.getElementById('d-upi').textContent  = upi  || '—';
-      document.getElementById('d-bank').innerHTML   = bank ? bank.replace(/\n/g,'<br>') : '—';
+      document.getElementById('d-upi').textContent = upi || '—';
+      document.getElementById('d-bank').innerHTML  = bank ? bank.replace(/\n/g,'<br>') : '—';
     } else {
       payEl.style.display = 'none';
     }
 
-    // Notes & footer
-    document.getElementById('d-notes').textContent = notes || 'Thank you for choosing Cine Invictus. It was a pleasure working with you.';
-    document.querySelector('.inv-footer-site').innerHTML = `${yourWeb || 'cineinvictus.com'} &nbsp;·&nbsp; <span>Yashraj</span>`;
+    // notes & footer
+    document.getElementById('d-notes').textContent =
+      notes || 'Thank you for choosing Cine Invictus. It was a pleasure working with you.';
+    document.querySelector('.foot-brand').innerHTML =
+      `<span>${web || 'cineinvictus.com'}</span> · Yashraj`;
   }
 
-  // Bootstrap
+  // init
   addItem();
   render();
 </script>
